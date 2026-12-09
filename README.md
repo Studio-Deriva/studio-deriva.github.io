@@ -9,7 +9,8 @@ Plain HTML, CSS and JavaScript, no build step. Open `index.html` in a browser to
 ## Pages
 
 - `index.html` — home page
-- `mods.html` — our mods, with the BetterTrades trade screen playable in the browser
+- `mods.html` — our mods
+- `archive.html` — the Deriva Archive: projects we stopped working on (BetterTrades, archived during its alpha). To archive another, add an `<article class="item">` to it
 - `carves-and-crafts.html` — Carves & Crafts: description, changelog and versions
 - `staff.html` — the staff, read from the Discord server
 - `modscan.html` — the modscan desktop app: intro, features and downloads, with its own tab in the header. The files are assets of the GitHub release `modscan-v<version>` of this repository, not files in the repo: for a new version, publish a new release and update the links, sizes and SHA-256 on the page
@@ -22,7 +23,6 @@ Plain HTML, CSS and JavaScript, no build step. Open `index.html` in a browser to
 - `assets/site.js`, `assets/site.css` — shared scroll effects and styles, header and footer
 - `assets/i18n.js` — the Italian translations and the EN / IT switch
 - `assets/field.js` — the interactive character field behind the hero (WebGL, with a 2D canvas fallback)
-- `assets/trade-demo.js` — the BetterTrades demo on `mods.html`, using the mod's own GUI textures in `assets/mods/bettertrades-gui/`
 - `assets/mod-page.js`, `assets/mod-page.css` — mod pages; the changelog and versions come from `data/mods/<slug>.json`
 - `assets/staff.js` — renders `data/staff.json` on `staff.html`
 
