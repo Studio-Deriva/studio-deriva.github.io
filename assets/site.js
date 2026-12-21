@@ -18,7 +18,7 @@
 
   var header = document.querySelector('.site-header');
 
-  // Phone menu: the header's links are hidden below 860px, so a toggle opens them full screen.
+  // Phone menu: the header's links are hidden below 1100px, so a toggle opens them full screen.
   (function () {
     var nav = header && header.querySelector('.nav');
     var links = nav && nav.querySelector('.nav-links');
@@ -61,7 +61,7 @@
     toggle.addEventListener('click', function () { setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); } });
-    window.addEventListener('resize', function () { if (window.innerWidth > 860 && toggle.getAttribute('aria-expanded') === 'true') setOpen(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1100 && toggle.getAttribute('aria-expanded') === 'true') setOpen(false); });
   })();
 
   // Split scroll-lit statements into words once.

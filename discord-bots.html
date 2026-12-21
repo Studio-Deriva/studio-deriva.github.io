@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Discord bots</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Custom Discord bots built by Studio Deriva, and hosting for any bot, with plans by RAM, the security we apply and the technical details.">
+<meta property="og:title" content="Discord bots">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://studio-deriva.github.io/discord-bots.html">
+<meta property="og:description" content="Custom Discord bots built by Studio Deriva, and hosting for any bot, with plans by RAM, the security we apply and the technical details.">
+<meta property="og:site_name" content="Studio Deriva">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:image" content="https://studio-deriva.github.io/assets/og-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05081C">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://studio-deriva.github.io/discord-bots.html">
+<link rel="alternate" hreflang="en" href="https://studio-deriva.github.io/discord-bots.html">
+<link rel="alternate" hreflang="it" href="https://studio-deriva.github.io/it/discord-bots.html">
+<link rel="alternate" hreflang="x-default" href="https://studio-deriva.github.io/discord-bots.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=202612211201">
+<style>
+/* Discord bots: custom bots, hosting plans by RAM, security, technical details, FAQ.
+   Custom bots have no price list (quoted in the ticket); hosting prices live in the .plans cards. */
+.intro { padding-block: calc(56px + clamp(4rem, 9vw, 7rem)) clamp(3rem, 6vw, 5rem); }
+.intro h1 { font-size: clamp(3.2rem, 9.5vw, 7.5rem); font-weight: 900; font-stretch: 120%; letter-spacing: -.035em; margin-block: 1rem 1.4rem; }
+.jump { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2.4rem; }
+.jump a { padding: .6rem 1.1rem; border-radius: 100px; background: var(--deep); text-decoration: none; font-weight: 600; font-size: .95rem; transition: background .2s; }
+.jump a:hover { background: var(--deep-2); }
+
+section { scroll-margin-top: 56px; }
+.k { font: 500 .72rem/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: #8FA0FF; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1rem; }
+.card { padding: 1.6rem 1.5rem; border-radius: 22px; background: var(--deep); border: 1px solid rgba(46, 72, 240, .22); display: grid; gap: .5rem; align-content: start; }
+.band .card { background: var(--ink); }
+.card h3 { font-size: 1.2rem; font-stretch: 108%; }
+.card p { color: var(--mist); font-size: .95rem; }
+
+/* Price cards, shared by the development tiers and the hosting plans */
+.prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1rem; margin-top: 3rem; }
+.price { position: relative; padding: 1.8rem 1.6rem; border-radius: 26px; background: var(--deep); border: 1px solid rgba(46, 72, 240, .3); display: grid; gap: 1rem; align-content: start; }
+.band .price { background: var(--ink); }
+.price.pick { border-color: var(--cobalt); box-shadow: 0 0 0 1px var(--cobalt), 0 30px 60px -30px rgba(39, 67, 244, .6); }
+.price .badge { position: absolute; top: -.75rem; left: 1.4rem; font: 600 .7rem/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; background: var(--cobalt); color: #fff; padding: .45rem .7rem; border-radius: 100px; }
+.price h3 { font-size: 1.5rem; font-weight: 800; font-stretch: 115%; }
+.amount { display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap; }
+.amount b { font: 900 2.6rem/1 var(--f-display); font-stretch: 115%; letter-spacing: -.02em; }
+.amount span { color: var(--mist); font-size: .9rem; }
+.price ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; font-size: .93rem; color: #C4CBF0; }
+.price li { display: grid; grid-template-columns: auto 1fr; gap: .6rem; }
+.price li::before { content: ""; width: .45rem; height: .45rem; margin-top: .5rem; background: #8FA0FF; transform: rotate(45deg); }
+.price .fit { font-size: .88rem; color: var(--mist); border-top: 1px solid var(--line); padding-top: .9rem; }
+.ram { font: 900 2.6rem/1 var(--f-display); font-stretch: 115%; letter-spacing: -.02em; }
+.ram small { font-size: 1.1rem; font-weight: 700; color: var(--mist); margin-left: .2rem; }
+
+.plans { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+.amount b.custom { font-size: 1.7rem; line-height: 1.5; }
+.quote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); margin-top: 3rem; padding: clamp(1.6rem, 4vw, 2.4rem); border-radius: 26px; background: var(--ink); border: 1px solid var(--cobalt); }
+@media (max-width: 760px) { .quote { grid-template-columns: minmax(0, 1fr); } }
+.quote > div { display: grid; gap: .8rem; align-content: start; }
+.quote h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 900; font-stretch: 115%; }
+.quote p:not(.k) { color: var(--mist); max-width: 52ch; }
+.factors { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.factors li { font-size: .88rem; padding: .5rem .85rem; border-radius: 100px; border: 1px solid rgba(255, 255, 255, .16); color: var(--frost); }
+.ic { width: 44px; height: 44px; padding: 10px; border-radius: 13px; background: rgba(39, 67, 244, .16); border: 1px solid rgba(143, 160, 255, .25); color: #8FA0FF; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .4rem; }
+.ic.big { width: 64px; height: 64px; padding: 14px; border-radius: 18px; margin: 0; flex: none; }
+.addon, .where { display: flex; gap: clamp(1rem, 3vw, 1.8rem); align-items: flex-start; margin-top: 1.5rem; padding: clamp(1.4rem, 3.5vw, 2rem); border-radius: 26px; background: var(--deep); border: 1px dashed rgba(143, 160, 255, .45); }
+.where { margin-top: 3rem; background: var(--ink); border: 1px solid rgba(122, 213, 161, .4); }
+.where .ic { color: #7AD5A1; background: rgba(122, 213, 161, .12); border-color: rgba(122, 213, 161, .3); }
+.where .k { color: #7AD5A1; }
+@media (max-width: 560px) { .addon, .where { flex-direction: column; } }
+.addon > div, .where > div { display: grid; gap: .5rem; }
+.addon h3, .where h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 900; font-stretch: 115%; }
+.addon p:not(.k), .where p:not(.k) { color: var(--mist); max-width: 64ch; }
+.callout { display: flex; gap: clamp(1rem, 3vw, 1.6rem); align-items: center; padding: clamp(1.4rem, 3.5vw, 2rem); border-radius: 24px; background: linear-gradient(120deg, rgba(122, 213, 161, .16), rgba(39, 67, 244, .14)); border: 1px solid rgba(122, 213, 161, .5); }
+.callout .ic { color: #7AD5A1; background: rgba(122, 213, 161, .14); border-color: rgba(122, 213, 161, .35); }
+.callout > div { display: grid; gap: .45rem; }
+.callout-title { font: 900 clamp(1.3rem, 2.6vw, 1.8rem)/1.15 var(--f-display); font-stretch: 112%; color: #fff; }
+.callout p:not(.callout-title) { color: #C4CBF0; max-width: 64ch; }
+.perks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin-top: 1.5rem; padding: clamp(1.4rem, 3.5vw, 2.2rem); border-radius: 28px; background: radial-gradient(120% 140% at 0% 0%, rgba(39, 67, 244, .45), rgba(10, 16, 64, .2) 60%), var(--ink); border: 1px solid var(--cobalt); box-shadow: 0 30px 80px -40px rgba(39, 67, 244, .8); }
+.perks-head { grid-column: 1 / -1; font: 500 .8rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.perk { display: grid; gap: .5rem; align-content: start; padding: 1.4rem; border-radius: 20px; background: rgba(5, 8, 28, .55); border: 1px solid rgba(143, 160, 255, .25); }
+.perk .ic { margin-bottom: .4rem; }
+.big-n { font: 900 clamp(3.2rem, 7vw, 4.6rem)/.9 var(--f-display); font-stretch: 120%; letter-spacing: -.03em; color: #fff; }
+.big-n small { font-size: .32em; font-weight: 700; letter-spacing: 0; margin-left: .35rem; color: #8FA0FF; text-transform: uppercase; }
+.perk-t { font: 800 1.25rem/1.2 var(--f-display); font-stretch: 110%; color: #7AD5A1; }
+.perk p:last-child { color: var(--mist); font-size: .95rem; }
+@media (max-width: 640px) { .perks { grid-template-columns: minmax(0, 1fr); } .callout { flex-direction: column; align-items: flex-start; } }
+.note { margin-top: 2.5rem; padding: 1.1rem 1.3rem; border-left: 3px solid var(--cobalt); background: rgba(39, 67, 244, .08); color: #C4CBF0; font-size: .95rem; max-width: 80ch; border-radius: 0 12px 12px 0; }
+
+.steps { list-style: none; margin: 4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); counter-reset: step; border-top: 1px solid var(--deep-2); }
+.steps li { counter-increment: step; padding: 1.4rem 1.4rem 0 0; display: grid; gap: .45rem; align-content: start; }
+.steps li::before { content: "0" counter(step); font: 500 .8rem/1 var(--f-mono); color: var(--cobalt); }
+.steps b { font: 700 1.05rem/1.3 var(--f-display); font-stretch: 108%; }
+.steps span { color: var(--mist); font-size: .94rem; }
+
+/* RAM guide */
+.guide { margin-top: 4rem; display: grid; gap: 1.2rem; }
+.guide h3, .tech h3, .faq h3 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 900; font-stretch: 115%; }
+.guide > p { color: var(--mist); max-width: 64ch; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; }
+table { width: 100%; border-collapse: collapse; font-size: .93rem; min-width: 560px; }
+th, td { text-align: left; padding: .9rem 1.1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 .72rem/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mist); background: rgba(10, 16, 64, .6); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; }
+td.mono { font-family: var(--f-mono); color: #8FA0FF; white-space: nowrap; }
+
+/* Technical details */
+.tech { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+@media (max-width: 820px) { .tech { grid-template-columns: minmax(0, 1fr); } }
+.tech > div { display: grid; gap: 1.2rem; }
+.spec { margin: 0; display: grid; grid-template-columns: auto 1fr; font: 400 .88rem/1.45 var(--f-mono); border-top: 1px solid var(--mist); }
+.spec dt, .spec dd { padding: .75rem 0; border-bottom: 1px solid var(--line); margin: 0; }
+.spec dt { color: var(--mist); padding-right: 1.5rem; }
+
+/* FAQ */
+.faq { display: grid; gap: .8rem; max-width: 820px; }
+.faq h3 { margin-bottom: .8rem; }
+.faq details { border: 1px solid var(--line); border-radius: 16px; background: var(--deep); }
+.faq summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem; font-weight: 600; border-radius: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 500 1.2rem/1 var(--f-mono); color: #8FA0FF; transition: transform .25s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 1.2rem 1.1rem; color: var(--mist); }
+
+.note.strong { color: var(--frost); border-left-color: #7AD5A1; background: rgba(122, 213, 161, .08); }
+.note + .note { margin-top: 1rem; }
+.next { text-align: center; }
+.next .wrap { display: grid; gap: 1.4rem; justify-items: center; }
+.next h2 { font-weight: 900; font-stretch: 118%; }
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+</style>
+</head>
+<body>
+
+<header class="site-header always">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="17" height="25">Studio Deriva</a>
+    <ul class="nav-links">
+      <li><a href="mods.html">Mods</a></li>
+      <li><a href="staff.html">Staff</a></li>
+      <li><a href="modscan.html">modscan</a></li>
+      <li><a href="discord-bots.html" aria-current="page">Discord bots</a></li>
+      <li><a href="index.html#open-source">Open source</a></li>
+      <li><a href="index.html#commissions">Commissions</a></li>
+      <li><a href="index.html#ideas">Ideas</a></li>
+      <li><a href="index.html#team">Join the team</a></li>
+    </ul>
+    <a class="btn btn-primary" href="https://discord.gg/pQPWr7vfHu" target="_blank" rel="noopener">Discord</a>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <div class="wrap">
+      <p class="eyebrow">Custom bots · Hosting</p>
+      <h1>Discord bots</h1>
+      <p class="lede">We build Discord bots made for your server, and we keep them online. Or bring a bot you already have, and we host it for you.</p>
+      <nav class="jump" aria-label="Jump to a section">
+        <a href="#custom">Custom bots</a>
+        <a href="#hosting">Hosting</a>
+        <a href="#security">Security</a>
+        <a href="#tech">Technical details</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Custom bots -->
+  <section id="custom" class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Built for you</p>
+        <h2>Custom bots</h2>
+        <p class="lede">A bot that does exactly what your community needs, written from scratch by the same team that builds our mods. What you pay for belongs to you, source included.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card reveal"><span class="k">Moderation</span><h3>Moderation and logs</h3><p>Automatic filters, warnings, timeouts and bans, with a log of every action in a channel only the staff can read.</p></div>
+        <div class="card reveal"><span class="k">Support</span><h3>Tickets and forms</h3><p>Private tickets, applications and order forms with buttons and modals, transcripts and roles that see them.</p></div>
+        <div class="card reveal"><span class="k">Community</span><h3>Levels, economy, events</h3><p>XP and levels, an in-server economy, giveaways, polls and reaction roles.</p></div>
+        <div class="card reveal"><span class="k">Minecraft</span><h3>Your game server on Discord</h3><p>Server status, chat bridges, account linking, whitelist from Discord and in-game rewards.</p></div>
+        <div class="card reveal"><span class="k">Integrations</span><h3>APIs and web dashboards</h3><p>Connect the bot to your website, database or any service with an API, and manage it from a web panel.</p></div>
+        <div class="card reveal"><span class="k">Anything else</span><h3>Your idea</h3><p>If Discord allows it, we can build it. Describe it in a ticket and we tell you if it fits and what it costs.</p></div>
+      </div>
+
+      <div class="quote reveal">
+        <div>
+          <p class="k">Price</p>
+          <h3>No price list</h3>
+          <p>Every bot is different, so every bot gets its own quote. We decide it with you in the order ticket, based on how hard the bot is to build, and you know the price before any work starts.</p>
+        </div>
+        <div>
+          <p class="k">What changes the price</p>
+          <ul class="factors">
+            <li>How many commands and systems</li>
+            <li>Whether it needs a database</li>
+            <li>External APIs or a game server link</li>
+            <li>A web dashboard</li>
+            <li>How many servers it will run on</li>
+            <li>How soon you need it</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="perks reveal">
+        <p class="perks-head">Included with every bot you buy</p>
+        <div class="perk">
+          <svg class="ic big" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="7" rx="1.5"/><rect x="3" y="13.5" width="18" height="7" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>
+          <p class="big-n">7<small>days</small></p>
+          <p class="perk-t">Free hosting</p>
+          <p>Your bot goes online on our servers at no cost for its first week.</p>
+        </div>
+        <div class="perk">
+          <svg class="ic big" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5V5a4 4 0 0 1 8 0v1.5"/><rect x="6" y="6.5" width="12" height="13" rx="6"/><path d="M12 10v9.5M6 12H2.5M21.5 12H18M6.5 17l-3 2M17.5 17l3 2M6.5 8.5l-3-2M17.5 8.5l3-2"/></svg>
+          <p class="big-n">30<small>days</small></p>
+          <p class="perk-t">Free bug finding and fixing</p>
+          <p>For a month after delivery we look for bugs and fix them, free of charge.</p>
+        </div>
+      </div>
+
+      <ol class="steps reveal">
+        <li><b>Open an order ticket</b><span>On our Discord, choose <em>Order a Product</em>. It's private between you and the staff.</span></li>
+        <li><b>Describe the bot</b><span>What it should do, on how many servers, and where it will run. We come back with a quote.</span></li>
+        <li><b>Test it with us</b><span>You try the bot on a test server while we build it, and ask for changes.</span></li>
+        <li><b>Get your bot</b><span>The source code is yours. Host it with us or wherever you like.</span></li>
+      </ol>
+      <div class="where reveal">
+        <svg class="ic big" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.3 1.7 2.8-.1.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.1L12 19.6l-2.3-1.7-2.8.1-.9-2.7-2.3-1.6.9-2.7-.9-2.7 2.3-1.6.9-2.7 2.8.1z"/><path d="m8.7 11.2 2.2 2.2 4.4-4.4"/></svg>
+        <div>
+          <p class="k">Where to buy</p>
+          <h3>Only on our Discord, or on approved ones</h3>
+          <p>Our bots and our hosting are sold only on the official Studio Deriva Discord, or on Discord servers that Studio Deriva has certified and approved. Not sure a server is approved? Ask us on the official Discord before you pay.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hosting -->
+  <section id="hosting">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Online around the clock</p>
+        <h2>Bot hosting</h2>
+        <p class="lede">For the bots we build and for the ones you bring. You pay for the RAM your bot needs, nothing else: every plan has the same security, backups and support.</p>
+      </div>
+
+      <div class="prices plans">
+        <div class="price pick reveal">
+          <span class="badge">Most asked</span>
+          <p class="k">Hosting</p>
+          <p class="ram">256<small>MB</small></p>
+          <div class="amount"><b>€2</b><span>/ month</span></div>
+          <ul>
+            <li>Shared CPU</li>
+            <li>1 GB of storage</li>
+            <li>Weekly backup</li>
+          </ul>
+          <p class="fit">Most bots, even with many features and a database.</p>
+        </div>
+        <div class="price reveal">
+          <p class="k">Hosting</p>
+          <p class="ram">512<small>MB</small></p>
+          <div class="amount"><b>€3</b><span>/ month</span></div>
+          <ul>
+            <li>Shared CPU</li>
+            <li>2 GB of storage</li>
+            <li>Daily backup</li>
+          </ul>
+          <p class="fit">Music bots, or a bot with its own web dashboard.</p>
+        </div>
+        <div class="price reveal">
+          <p class="k">Hosting</p>
+          <p class="ram">1<small>GB</small></p>
+          <div class="amount"><b>€5</b><span>/ month</span></div>
+          <ul>
+            <li>Shared CPU, higher priority</li>
+            <li>5 GB of storage</li>
+            <li>Daily backup</li>
+          </ul>
+          <p class="fit">Bots in Java, or bots on many servers.</p>
+        </div>
+        <div class="price reveal">
+          <p class="k">Hosting</p>
+          <p class="ram">2<small>GB</small></p>
+          <div class="amount"><b>€9</b><span>/ month</span></div>
+          <ul>
+            <li>One dedicated CPU core</li>
+            <li>10 GB of storage</li>
+            <li>Daily backup</li>
+          </ul>
+          <p class="fit">Large public bots with sharding, heavy processing.</p>
+        </div>
+        <div class="price reveal">
+          <p class="k">Hosting</p>
+          <p class="ram">3+<small>GB</small></p>
+          <div class="amount"><b class="custom">Custom price</b></div>
+          <ul>
+            <li>Custom performance</li>
+            <li>CPU, storage and backups set for your bot</li>
+            <li>One bot or several together</li>
+          </ul>
+          <p class="fit">Very large bots, or anything the other plans don't cover. Ask in a ticket.</p>
+        </div>
+      </div>
+      <div class="addon reveal">
+        <svg class="ic big" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="7" rx="1.5"/><rect x="3" y="13.5" width="18" height="7" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>
+        <div>
+          <p class="k">Add-on · extra cost</p>
+          <h3>Fallback host</h3>
+          <p>If one of our servers goes down, your bot switches to a second server in another place and stays online. You are covered 24 hours a day, every day. Available on any plan, for an extra cost agreed in the ticket.</p>
+        </div>
+      </div>
+      <p class="note">You can move to a bigger or smaller plan whenever you want, and the new price starts from the next month.</p>
+
+      <div class="guide reveal">
+        <h3>How much RAM does my bot need?</h3>
+        <div class="callout">
+          <svg class="ic big" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg>
+          <div>
+            <p class="callout-title">Not sure how much RAM you need? Don't worry.</p>
+            <p>Before we hand you the bot, we test every feature on a test server, carefully, and measure how much it uses, even in the worst cases. Then we tell you which plan fits.</p>
+          </div>
+        </div>
+        <p>Less than you think. The bots we run ourselves are written in Python, have plenty of features each, and use between 65 and 140 MB while online. A music bot needs about 65 MB more while it plays, for ffmpeg.</p>
+        <p>If you already host your bot, look at how much memory it uses after a day online and pick the plan just above.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Kind of bot</th><th>Typical use</th><th>Plan</th></tr></thead>
+            <tbody>
+              <tr><td>Bot in Python or Node.js</td><td>Many commands and systems, with a database</td><td class="mono">256 MB</td></tr>
+              <tr><td>Music bot</td><td>The bot plus ffmpeg while it plays</td><td class="mono">512 MB</td></tr>
+              <tr><td>Bot with a web dashboard</td><td>Bot and website in the same plan</td><td class="mono">512 MB</td></tr>
+              <tr><td>Java bot (JDA)</td><td>The JVM alone needs more memory to start</td><td class="mono">1 GB</td></tr>
+              <tr><td>Large public bot</td><td>Thousands of servers, sharding</td><td class="mono">2 GB</td></tr>
+              <tr><td>Several bots, or a very large one</td><td>A plan built around them</td><td class="mono">3+ GB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>When a bot goes over its RAM, it is restarted automatically and we let you know. If it happens often, we tell you which plan fits, or where the bot is wasting memory.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security -->
+  <section id="security" class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Your bot, your server, your members</p>
+        <h2>Security</h2>
+        <p class="lede">A bot has the keys to your server. This is how we keep them safe, on every bot we write and every bot we host.</p>
+      </div>
+      <div class="cards">
+        <div class="card reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M16.5 6.5l3 3M14 9l2 2"/></svg><span class="k">Token</span><h3>The token never sits in the code</h3><p>The bot token is stored as a secret, outside the source and outside the backups we can share. If it ever leaks, we reset it with you in minutes.</p></div>
+        <div class="card reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span class="k">Permissions</span><h3>Only the permissions it needs</h3><p>No Administrator by default. The bot asks only for the permissions and intents its features use, and we tell you which ones and why.</p></div>
+        <div class="card reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><span class="k">Isolation</span><h3>Every bot in its own container</h3><p>Each bot runs isolated, with its own files, network, memory limit and user. A crash or a bug in one bot can't reach the others.</p></div>
+        <div class="card reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><span class="k">Database</span><h3>One database per bot</h3><p>Every bot has its own database, with its own user and password. No other bot, and no other customer, can read it or write to it.</p></div>
+        <div class="card reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="10" cy="5" rx="6" ry="2"/><path d="M4 5v11c0 1.1 2.7 2 6 2M16 5v5M4 10.5c0 1.1 2.7 2 6 2"/><rect x="13" y="15" width="8" height="6" rx="1.5"/><path d="M15 15v-1.5a2 2 0 0 1 4 0V15"/></svg><span class="k">Database</span><h3>Encrypted database</h3><p>The data is encrypted where it is stored and in its backups. Without the key, a copy of the database is unreadable.</p></div>
+        <div class="card reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.5 5.5 3.5 9s-1.1 6.5-3.5 9c-2.4-2.5-3.5-5.5-3.5-9s1.1-6.5 3.5-9"/><path d="m4.5 4.5 15 15" stroke-width="2.4"/></svg><span class="k">Database</span><h3>Closed to the internet</h3><p>The database accepts connections only from its own bot. It is never open on a public port, so nobody can reach it from outside.</p></div>
+        <div class="card reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><span class="k">Database</span><h3>Safe queries</h3><p>Every query uses parameters, never text glued together, so what a member types can't turn into a database command.</p></div>
+        <div class="card reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5 15 10.5M9.5 3h5M12 3v3"/></svg><span class="k">Abuse</span><h3>Protected against spam</h3><p>Cooldowns on commands, checks on who can run them, and every input validated before it reaches the database.</p></div>
+        <div class="card reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11A8 8 0 0 0 5.4 6.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4"/></svg><span class="k">Updates</span><h3>Dependencies kept up to date</h3><p>We follow security updates of the libraries the bot uses and of the system it runs on, and apply them for you.</p></div>
+        <div class="card reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><span class="k">Backups</span><h3>Backups you can restore</h3><p>The bot's data is backed up on its plan's schedule and kept for 14 days. Ask and we restore any of them.</p></div>
+        <div class="card reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 6.1Q11.3 6 12 6c5 0 8.5 4 9.5 6-.5 1-1.4 2.3-2.7 3.5M6.6 7.6C4.6 8.9 3.2 10.7 2.5 12c1 2 4.5 6 9.5 6 1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><span class="k">Data</span><h3>Only the data it needs</h3><p>The bot stores only what its features use. Your data is never sold or shared, and we delete it when you ask or when hosting ends.</p></div>
+        <div class="card reveal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7 1.2 0 2.3.3 3.3.8"/><rect x="14" y="15" width="7" height="6" rx="1.2"/><path d="M15.5 15v-1.5a2 2 0 0 1 4 0V15"/></svg><span class="k">Access</span><h3>Few hands on your bot</h3><p>Only the staff working on your bot can reach it, with two-factor authentication on every account that can.</p></div>
+      </div>
+      <p class="note strong">Bots can't see or talk to each other. Two bots are connected only when the person who bought them asks for it, and only in the way they ask: for example a shared database for two of your own bots.</p>
+      <p class="note">We only build and host bots that follow Discord's Terms of Service and Developer Policy. No selfbots, no raid or spam bots, no bots that collect members' data without their consent.</p>
+    </div>
+  </section>
+
+  <!-- Technical details -->
+  <section id="tech">
+    <div class="wrap tech">
+      <div class="reveal">
+        <p class="eyebrow">Under the hood</p>
+        <h3>Technical details</h3>
+        <dl class="spec">
+          <dt>Languages</dt><dd>JavaScript / TypeScript, Python, Java</dd>
+          <dt>Libraries</dt><dd>discord.js, discord.py, JDA</dd>
+          <dt>Runtimes</dt><dd>Node.js LTS, Python 3, Java 21</dd>
+          <dt>Databases</dt><dd>SQLite, PostgreSQL, MongoDB</dd>
+          <dt>Commands</dt><dd>Slash commands, buttons, menus, modals</dd>
+          <dt>Restarts</dt><dd>Automatic, on crash or out of memory</dd>
+          <dt>Monitoring</dt><dd>Uptime checks, with an alert to our staff</dd>
+          <dt>Logs</dt><dd>Kept for 7 days, available on request</dd>
+          <dt>Updates</dt><dd>From your Git repository or from a file</dd>
+        </dl>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Bringing your own bot</p>
+        <h3>What we need from you</h3>
+        <ol class="steps" style="margin-top:0">
+          <li><b>The code</b><span>A Git repository or a zip, with the list of dependencies.</span></li>
+          <li><b>How to start it</b><span>The command that starts the bot, like <code>npm start</code> or <code>python bot.py</code>.</span></li>
+          <li><b>The settings</b><span>Token and keys, sent in your private ticket, never in a public channel.</span></li>
+        </ol>
+        <p class="note">We look at the code before putting it online. If something is unsafe, like a token written in the source, we tell you and help you fix it first.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="band">
+    <div class="wrap faq">
+      <h3 class="reveal">Questions</h3>
+      <details class="reveal"><summary>Can I host my bot with you if you didn't write it?</summary><p>Yes. Send us the code in a ticket, we check that it starts and that it's safe, then we put it online.</p></details>
+      <details class="reveal"><summary>Do I get the source code of my custom bot?</summary><p>Yes, always. It's yours: you can host it with us, host it yourself or publish it.</p></details>
+      <details class="reveal"><summary>Do I have to host with you if you build my bot?</summary><p>No. Hosting is a separate service. We can help you set the bot up wherever you want.</p></details>
+      <details class="reveal"><summary>How do I pay?</summary><p>The price of a custom bot, and how it is paid, is agreed in your order ticket. Hosting is paid at the start of each month.</p></details>
+      <details class="reveal"><summary>What happens if I stop paying for hosting?</summary><p>The bot goes offline at the end of the paid month. We keep its files and data for 14 days, so you can renew or take them with you, and then delete them.</p></details>
+      <details class="reveal"><summary>What do I get for free when I buy a bot?</summary><p>7 days of free hosting, and 30 days of free bug finding and fixing after delivery.</p></details>
+      <details class="reveal"><summary>Where can I buy a bot or hosting?</summary><p>On the official Studio Deriva Discord, or on a Discord server certified and approved by Studio Deriva. Anyone else selling our bots is not us.</p></details>
+      <details class="reveal"><summary>Can you add features to a bot later?</summary><p>Yes. Open a new ticket with what you need and we quote it like a new piece of work.</p></details>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="wrap">
+      <p class="eyebrow">Ready when you are</p>
+      <h2>Tell us about your bot.</h2>
+      <p class="lede">Open an order ticket on our official Discord, or on an approved one. A quote costs nothing.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://discord.gg/pQPWr7vfHu" target="_blank" rel="noopener">Open a ticket on Discord</a>
+        <a class="btn btn-ghost" href="#hosting">See hosting plans</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p class="legal">Not affiliated with or endorsed by Discord Inc. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    <span>© 2026 Studio Deriva</span>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="mods.html">Mods</a>
+      <a href="staff.html">Staff</a>
+      <a href="archive.html">Archive</a>
+      <a href="https://github.com/Studio-Deriva" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://discord.gg/pQPWr7vfHu" target="_blank" rel="noopener">Discord</a>
+      <a href="mailto:StudioDeriva@proton.me">Email</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/i18n.js?v=202612211600"></script>
+<script src="assets/site.js?v=202612211201"></script>
+</body>
+</html>
