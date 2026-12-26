@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T17:04:12.072Z",
+  "updated": "2026-12-26T05:52:02.101Z",
   "groups": [
     {
       "role": {
@@ -97,7 +97,20 @@
         "name": "3D Modeling",
         "color": 15105570
       },
-      "members": []
+      "members": [
+        {
+          "id": "902191112763088916",
+          "name": "sonoriume",
+          "username": "sonoriume",
+          "avatar": "https://cdn.discordapp.com/avatars/902191112763088916/d40d7fb072cba2cbb8d6d3d401014dd0.png?size=256",
+          "roles": [
+            {
+              "name": "Head 3d Modeler (blender)",
+              "color": 15105570
+            }
+          ]
+        }
+      ]
     },
     {
       "role": {
